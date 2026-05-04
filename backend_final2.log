@@ -1,0 +1,13 @@
+INFO:     Started server process [123196]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50350 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38782 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38798 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38806 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38810 - "GET /api/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37026 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54510 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54526 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43296 - "POST /api/chat HTTP/1.1" 200 OK

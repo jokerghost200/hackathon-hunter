@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAI - Inscription & Documents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style_docs.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>FINAI</span>
+            </div>
+            <div class="header-subtitle">Inscription & Documents</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active" data-step="1">
+                <span class="step-number">1</span>
+                <span class="step-label">Informations</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <span class="step-number">2</span>
+                <span class="step-label">CNI</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <span class="step-number">3</span>
+                <span class="step-label">Documents</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <span class="step-number">4</span>
+                <span class="step-label">Confirmation</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Client Information -->
+        <div class="form-container active" id="step1">
+            <h2><i class="fas fa-user-circle"></i> Informations personnelles</h2>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nom">Nom complet *</label>
+                    <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prenom">Prénom *</label>
+                    <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_naissance">Date de naissance *</label>
+                    <input type="date" id="date_naissance" name="date_naissance" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cni_number">Numéro CNI *</label>
+                    <input type="text" id="cni_number" name="cni_number" placeholder="Ex: 1234567890123" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telephone">Téléphone *</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="07 12 34 56 78" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email (optionnel)</label>
+                    <input type="email" id="email" name="email" placeholder="votre@email.com">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="adresse">Adresse *</label>
+                    <textarea id="adresse" name="adresse" placeholder="Votre adresse complète" rows="2" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="profession">Profession *</label>
+                    <select id="profession" name="profession" required>
+                        <option value="">Sélectionnez...</option>
+                        <option value="commerçant">Commerçant</option>
+                        <option value="salarié">Salarié</option>
+                        <option value="entrepreneur">Entrepreneur</option>
+                        <option value="étudiant">Étudiant</option>
+                        <option value="retraité">Retraité</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="revenu">Revenu mensuel estimé (FCFA) *</label>
+                    <input type="number" id="revenu" name="revenu" placeholder="Ex: 300000" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="nextStep(2)">
+                    Continuer <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 2: CNI Upload -->
+        <div class="form-container" id="step2">
+            <h2><i class="fas fa-id-card"></i> Carte Nationale d'Identité</h2>
+
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-area" id="cni_recto_area" onclick="document.getElementById('cni_recto').click()">
+                        <i class="fas fa-camera"></i>
+                        <p><strong>Recto de la CNI</strong></p>
+                        <p class="upload-hint">Cliquez pour télécharger</p>
+                        <p class="upload-requirements">Format: JPG, PNG, PDF (max 10MB)</p>
+                        <input type="file" id="cni_recto" accept="image/*,.pdf" style="display: none" onchange="handleFileSelect(event, 'recto')">
+                    </div>
+                    <div class="file-preview" id="preview_recto"></div>
+                    <div class="file-status" id="status_recto"></div>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-area" id="cni_verso_area" onclick="document.getElementById('cni_verso').click()">
+                        <i class="fas fa-camera"></i>
+                        <p><strong>Verso de la CNI</strong></p>
+                        <p class="upload-hint">Cliquez pour télécharger</p>
+                        <p class="upload-requirements">Format: JPG, PNG, PDF (max 10MB)</p>
+                        <input type="file" id="cni_verso" accept="image/*,.pdf" style="display: none" onchange="handleFileSelect(event, 'verso')">
+                    </div>
+                    <div class="file-preview" id="preview_verso"></div>
+                    <div class="file-status" id="status_verso"></div>
+                </div>
+            </div>
+
+            <div class="security-notice">
+                <i class="fas fa-shield-alt"></i>
+                <p><strong>Sécurité :</strong> Vos documents sont chiffrés et stockés de manière sécurisée sur Cloudinary. Ils ne sont accessibles que par notre équipe de vérification.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="prevStep(1)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button type="button" class="btn-primary" onclick="nextStep(3)" id="step2_next" disabled>
+                    Continuer <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 3: Additional Documents -->
+        <div class="form-container" id="step3">
+            <h2><i class="fas fa-folder-open"></i> Documents justificatifs</h2>
+
+            <div class="upload-section">
+                <div class="upload-card single">
+                    <div class="upload-area" id="selfie_area" onclick="document.getElementById('selfie').click()">
+                        <i class="fas fa-user-circle"></i>
+                        <p><strong>Selfie (optionnel mais recommandé)</strong></p>
+                        <p class="upload-hint">Prenez un selfie pour validation d'identité</p>
+                        <input type="file" id="selfie" accept="image/*" style="display: none" onchange="handleFileSelect(event, 'selfie')">
+                    </div>
+                    <div class="file-preview" id="preview_selfie"></div>
+                </div>
+
+                <div class="upload-card single">
+                    <div class="upload-area" id="income_proof_area" onclick="document.getElementById('income_proof').click()">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <p><strong>Justificatif de revenus</strong></p>
+                        <p class="upload-hint">Bulletin de salaire, attestation d'activité, etc.</p>
+                        <p class="upload-requirements">PDF, JPG, PNG (max 10MB)</p>
+                        <input type="file" id="income_proof" accept="image/*,.pdf" style="display: none" onchange="handleFileSelect(event, 'income_proof')">
+                    </div>
+                    <div class="file-preview" id="preview_income_proof"></div>
+                </div>
+
+                <div class="upload-card single">
+                    <div class="upload-area" id="other_docs_area" onclick="document.getElementById('other_docs').click()">
+                        <i class="fas fa-paperclip"></i>
+                        <p><strong>Autres documents (optionnel)</strong></p>
+                        <p class="upload-hint">Attestation de domicile, etc.</p>
+                        <input type="file" id="other_docs" accept="image/*,.pdf,.doc,.docx" style="display: none" onchange="handleFileSelect(event, 'other')" multiple>
+                    </div>
+                    <div class="file-preview" id="preview_other"></div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <p>Tous les documents sont vérifiés manuellement par notre équipe. Le traitement prend 24 à 48 heures ouvrées.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="prevStep(2)">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button type="button" class="btn-primary" onclick="submitAll()">
+                    <i class="fas fa-check"></i> Soumettre le dossier
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="form-container" id="step4">
+            <div class="success-animation">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Dossier soumis avec succès !</h2>
+
+            <div class="confirmation-details">
+                <div class="success-message">
+                    <p><i class="fas fa-check-circle"></i> Votre dossier a été enregistré</p>
+                    <p><i class="fas fa-shield-alt"></i> Vos documents sont en cours de vérification</p>
+                    <p><i class="fas fa-clock"></i> Délai : 24-48 heures ouvrées</p>
+                </div>
+
+                <div class="next-steps">
+                    <h3>Prochaines étapes :</h3>
+                    <ol>
+                        <li>Vérification de vos documents par notre équipe</li>
+                        <li>Réponse par email/SMS</li>
+                        <li>Si approuvé : Utilisez votre compte FINAI !</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-primary" onclick="window.location.href='/dashboard.html'">
+                    <i class="fas fa-tachometer-alt"></i> Voir mon dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Error/Success Toast -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast_message">Message</span>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading_overlay">
+            <div class="spinner"></div>
+            <p>Téléchargement en cours...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="document_upload.js"></script>
+</body>
+</html>

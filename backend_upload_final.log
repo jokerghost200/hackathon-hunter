@@ -1,0 +1,18 @@
+INFO:     Started server process [157322]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50410 - "GET /health HTTP/1.1" 200 OK
+[WARNING] Cloudinary upload failed: Invalid cloud_name doqqaqpng, falling back to local
+[WARNING] Cloudinary upload failed: Invalid cloud_name doqqaqpng, falling back to local
+[WARNING] Cloudinary upload failed: Invalid cloud_name doqqaqpng, falling back to local
+[WARNING] Cloudinary upload failed: Invalid cloud_name doqqaqpng, falling back to local
+INFO:     127.0.0.1:59844 - "POST /api/upload/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51156 - "GET /api/documents/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35284 - "GET /uploads/finai/customers/1/cni/upload_20260504_041914.bin HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:44696 - "GET /inscription.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44696 - "GET /style_docs.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44700 - "GET /document_upload.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:44980 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:44980 - "GET /script.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:44980 - "GET /style.css HTTP/1.1" 304 Not Modified

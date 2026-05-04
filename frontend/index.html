@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINAI - WhatsApp Banking Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="contact-info">
+                    <h2>FINAI Assistant</h2>
+                    <span class="status">En ligne</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" title="Nouvelle conversation">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-container" id="chatContainer">
+            <div class="messages" id="messages">
+                <!-- Initial welcome message -->
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Bonjour ! 👋</p>
+                        <p>Je suis <strong>FINAI</strong>, votre assistant financier intelligent.</p>
+                        <p>Je peux vous aider avec :</p>
+                        <ul>
+                            <li>💰 Un <strong>crédit</strong> (microcrédit, prêt personnel)</li>
+                            <li>🛡️ Une <strong>assurance</strong> (santé, vie)</li>
+                            <li>💎 Une <strong>épargne</strong> ou investissement</li>
+                        </ul>
+                        <p><strong>Comment puis-je vous aider aujourd'hui ?</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <div class="input-box">
+                <button class="attach-btn">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Écrivez votre message..."
+                    autocomplete="off"
+                >
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" data-message="Je veux un crédit">💰 Crédit</button>
+                <button class="quick-btn" data-message="Je cherche une assurance">🛡️ Assurance</button>
+                <button class="quick-btn" data-message="Je veux épargner">💎 Épargne</button>
+                <button class="quick-btn" data-message="Je veux investir">📈 Investir</button>
+            </div>
+        </div>
+
+        <!-- Score Indicator (appears when lead is scored) -->
+        <div class="score-indicator hidden" id="scoreIndicator">
+            <div class="score-header">
+                <h3>📊 Votre profil</h3>
+                <button class="close-btn" id="closeScoreBtn">&times;</button>
+            </div>
+            <div class="score-content">
+                <div class="score-circle">
+                    <span id="scoreValue">0</span>
+                    <span class="score-label">/100</span>
+                </div>
+                <div class="score-details">
+                    <p><strong>Intent détecté :</strong> <span id="intentDetected">-</span></p>
+                    <p><strong>Recommandation :</strong> <span id="recommendationText">-</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Link -->
+    <div class="dashboard-link">
+        <a href="dashboard.html" target="_blank">
+            <i class="fas fa-tachometer-alt"></i> Dashboard Agent
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
